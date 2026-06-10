@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>灵龟八法测算</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="shell">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Ling Gui Ba Fa</p>
+        <h1>灵龟八法测算</h1>
+        <p class="lede">按日干支、时干支推算当时开穴，并给出主穴、配穴、八脉与会合部位。</p>
+      </div>
+      <div class="seal" aria-hidden="true">
+        <span>八</span>
+        <span>脉</span>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <form class="panel controls" id="calcForm">
+        <div class="panel-title">
+          <h2>测算条件</h2>
+          <button class="ghost" type="button" id="nowBtn">取当前时刻</button>
+        </div>
+
+        <label>
+          <span>日期</span>
+          <input id="dateInput" type="date" required>
+        </label>
+
+        <label>
+          <span>时间</span>
+          <input id="timeInput" type="time" required>
+        </label>
+
+        <fieldset>
+          <legend>性别</legend>
+          <div class="segmented" role="radiogroup" aria-label="性别">
+            <label><input type="radio" name="gender" value="male" checked><span>男</span></label>
+            <label><input type="radio" name="gender" value="female"><span>女</span></label>
+          </div>
+        </fieldset>
+
+        <label class="check">
+          <input id="lateZiNext" type="checkbox" checked>
+          <span>晚子时按次日干支（仅 23:00-23:59 生效）</span>
+        </label>
+
+        <button class="primary" type="submit">开始测算</button>
+
+        <p class="notice">本页用于传统针灸时间取穴学习参考，不替代医生诊疗；针刺操作请由合格专业人员完成。</p>
+      </form>
+
+      <section class="panel result" aria-live="polite">
+        <div class="result-head">
+          <p class="eyebrow">开穴结果</p>
+          <h2 id="mainPoint">--</h2>
+          <p id="pairPoint">请选择日期时间后测算</p>
+        </div>
+
+        <div class="grid-stats">
+          <div>
+            <span>日干支</span>
+            <strong id="dayGanzhi">--</strong>
+          </div>
+          <div>
+            <span>时干支</span>
+            <strong id="hourGanzhi">--</strong>
+          </div>
+          <div>
+            <span>日性</span>
+            <strong id="dayNature">--</strong>
+          </div>
+          <div>
+            <span>余数</span>
+            <strong id="remainder">--</strong>
+          </div>
+        </div>
+
+        <div class="formula" id="formula">日干 + 日支 + 时干 + 时支 = --</div>
+
+        <div class="detail-grid">
+          <article>
+            <h3>主穴</h3>
+            <p id="mainMeta">--</p>
+          </article>
+          <article>
+            <h3>配穴</h3>
+            <p id="pairMeta">--</p>
+          </article>
+          <article>
+            <h3>会合部位</h3>
+            <p id="regionText">--</p>
+          </article>
+        </div>
+      </section>
+    </section>
+
+    <section class="reference">
+      <h2>九宫配穴</h2>
+      <div class="palace" id="palaceGrid"></div>
+    </section>
+  </main>
+
+  <script src="./script.js"></script>
+</body>
+</html>
